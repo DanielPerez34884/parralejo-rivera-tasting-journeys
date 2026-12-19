@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Shared header and footer live in `src/components/SiteHeader.tsx` and `SiteFooter.tsx`, rendered once in `src/routes/__root.tsx`. Why: every page shares one frame.
+- Each form's zod schema and option lists live in a plain `src/lib/<name>.ts`, shared by the page and its `src/lib/<name>.functions.ts` server function. Why: browser and server validate identically.
+- Form submissions are inserted server-side with the admin client into an RLS-locked table, then `notifyOwner` emails the project owner. Why: visitors must never read submissions.
+- All site copy is in Spanish. Why: the audience is Spanish-speaking.
