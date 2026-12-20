@@ -42,7 +42,7 @@ export const submitVisitRequest = createServerFn({ method: "POST" })
         ].join("\n"),
         replyTo: data.email,
       },
-      { ...(apiKey ? { apiKey } : {}), idempotencyKey: `visit-${id}` },
+      { apiKey, idempotencyKey: `visit-${id}` },
     );
     console.log("owner notification", JSON.stringify(result));
     return { ok: true as const };
